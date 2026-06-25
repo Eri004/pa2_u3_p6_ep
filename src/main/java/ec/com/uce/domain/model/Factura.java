@@ -28,7 +28,6 @@ public class Factura extends PanacheEntityBase {
     private LocalDate fecha;
     @Column(name = "fac_numero")
     private String numero;
-
     @Column(name = "fac_ruc")
     private String ruc;
 }

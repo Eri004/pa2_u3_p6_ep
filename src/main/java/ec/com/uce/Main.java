@@ -1,14 +1,13 @@
 package ec.com.uce;
 
+import ec.com.uce.application.service.MailService;
+import ec.com.uce.application.service.ReporteService;
+import ec.com.uce.domain.model.Mail;
+import ec.com.uce.domain.model.Reporte;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
-
-import java.time.LocalDate;
-
-import ec.com.uce.application.service.FacturaService;
-import ec.com.uce.domain.model.Factura;
 
 @QuarkusMain
 public class Main {
@@ -20,23 +19,27 @@ public class Main {
      public static class App implements QuarkusApplication {
       
         @Inject
-        FacturaService facturaService;
+        MailService mailService;
+        
+        @Inject
+        ReporteService reporteService;
 
         @Override
         public int run(String... args) throws Exception {
-            System.out.println("Hello from Quarkus!");
-           
-            Factura factura = new Factura();
-            LocalDate fecha = LocalDate.now();
+            
+            Mail mail = new Mail();
+            mail.setAsunto("Asunto de prueba");
+            mail.setMensaje("Mensaje de Prueba");
+            mailService.guardarMail(mail);
+            
+           Reporte reporte = new Reporte();
+           reporte.setNombre("Nombre de Prueba");
+           reporte.setDescripcion("Reporte de Prueba");
+           reporteService.guardarReporte(reporte);
 
-            factura.setFecha(fecha);
-            factura.setNumero("001-001-0000002");
-            factura.setRuc("0400123124");
-
-            facturaService.guardarFactura(factura);
-
-            Factura facturaEncontrada = facturaService.buscarFacturaPorId(factura.getId());
-            System.out.println("Factura encontrada: " + facturaEncontrada);
+           System.out.println("Se ha guardado el mail:" + mailService.buscarMailPorId(mail.getId()));
+            System.out.println("Se ha guardado el reporte:" + reporteService.buscarReportePorId(reporte.getId()));
+            
             
             return 0;
         }

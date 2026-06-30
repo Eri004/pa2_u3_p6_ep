@@ -7,7 +7,11 @@ import jakarta.transaction.Transactional;
 @ApplicationScoped
 public class ReporteService {
 
+    @MedirTiempo
     public void guardarReporte(Reporte reporte) {
+        String nombreHilo = Thread.currentThread().getName();
+            System.out.println("Hilo de reporte Service: " + nombreHilo);
+            System.out.println("ID: " + Thread.currentThread().threadId());
         reporte.persist();
     }   
     public Reporte buscarReportePorId(Integer id) {

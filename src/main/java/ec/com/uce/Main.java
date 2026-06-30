@@ -1,7 +1,11 @@
 package ec.com.uce;
 
+import java.time.LocalDate;
+
+import ec.com.uce.application.service.FacturaService;
 import ec.com.uce.application.service.MailService;
 import ec.com.uce.application.service.ReporteService;
+import ec.com.uce.domain.model.Factura;
 import ec.com.uce.domain.model.Mail;
 import ec.com.uce.domain.model.Reporte;
 import io.quarkus.runtime.Quarkus;
@@ -19,28 +23,23 @@ public class Main {
      public static class App implements QuarkusApplication {
       
         @Inject
-        MailService mailService;
-        
-        @Inject
-        ReporteService reporteService;
+        FacturaService facturaService;
 
         @Override
         public int run(String... args) throws Exception {
             
-            Mail mail = new Mail();
-            mail.setAsunto("Asunto de prueba");
-            mail.setMensaje("Mensaje de Prueba");
-            mailService.guardarMail(mail);
-            
-           Reporte reporte = new Reporte();
-           reporte.setNombre("Nombre de Prueba");
-           reporte.setDescripcion("Reporte de Prueba");
-           reporteService.guardarReporte(reporte);
+            String nombreHilo = Thread.currentThread().getName();
+            System.out.println("Nombre del hilo principal: " + nombreHilo);
 
-           System.out.println("Se ha guardado el mail:" + mailService.buscarMailPorId(mail.getId()));
-            System.out.println("Se ha guardado el reporte:" + reporteService.buscarReportePorId(reporte.getId()));
+            System.out.println("ID: " + Thread.currentThread().threadId());
             
-            
+            Factura factura = new Factura();
+            factura.setNumero("2200001");
+            factura.setRuc("0401883921001");
+            factura.setFecha(LocalDate.of(2026, 6, 1));
+
+            facturaService.guardarFactura(factura);
+
             return 0;
         }
 

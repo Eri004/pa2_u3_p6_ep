@@ -7,11 +7,22 @@ import jakarta.transaction.Transactional;
 @ApplicationScoped
 public class MailService {
 
+    @MedirTiempo
     public void guardarMail(Mail mail) {
+
+        String nombreHilo = Thread.currentThread().getName();
+            System.out.println("Hilo de mail Service: " + nombreHilo);
+            System.out.println("ID: " + Thread.currentThread().threadId());  
+
            mail.persist();
     }
+
     public Mail buscarMailPorId(Integer id) {
         return Mail.findById(id);
     }
+    
+
+
+
     
 }

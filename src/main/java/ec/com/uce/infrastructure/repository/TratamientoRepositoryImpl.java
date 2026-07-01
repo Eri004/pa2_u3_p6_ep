@@ -1,9 +1,10 @@
 package ec.com.uce.infrastructure.repository;
 
-import ec.com.uce.domain.model.Mail;
+import ec.com.uce.domain.model.Tratamiento;
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
+
 @ApplicationScoped
-public class MailRepositoryImpl implements PanacheRepository<Mail> {
-    
+public class TratamientoRepositoryImpl implements PanacheRepository<Tratamiento> {
+
 }

@@ -1,4 +1,5 @@
 package ec.com.uce.domain.model;
+
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -12,22 +13,25 @@ import lombok.Setter;
 import lombok.ToString;
 
 @Getter @Setter @ToString
+@Table(name = "tratamiento")
 @Entity
-@Table(name = "reporte")
-public class Reporte extends PanacheEntityBase {
+public class Tratamiento extends PanacheEntityBase {
 
     @Id
-    @Column(name = "reporte_id")
-    @SequenceGenerator(name = "reporte_seq", sequenceName = "reporte_seq", allocationSize = 1)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "reporte_seq")
+    @Column(name = "trat_id")
+    @SequenceGenerator(name = "tratamiento_seq", sequenceName = "tratamiento_seq", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "tratamiento_seq")
     private Integer id;
-    @Column(name = "reporte_nombre")
-    private String nombre;
-    @Column(name = "reporte_descripcion")
+
+    @Column(name = "trat_descripcion")
     private String descripcion;
-    @Column(name = "reporte_estado")
+
+    @Column(name = "trat_duracion_dias")
+    private Integer duracionDias;
+
+    @Column(name = "trat_nombre_medicamento")
+    private String nombreMedicamento;
+
+    @Column(name = "trat_estado")
     private String estado;
-    @Column(name = "reporte_nombre_archivo")
-    private String nombreArchivo;
-    
 }

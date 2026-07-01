@@ -15,19 +15,25 @@ import lombok.Setter;
 import lombok.ToString;
 
 @Getter @Setter @ToString
-@Table(name = "factura")
+@Table(name = "consulta")
 @Entity
-public class Factura extends PanacheEntityBase {
+public class Consulta extends PanacheEntityBase {
 
     @Id
-    @Column(name = "fac_id")
-    @SequenceGenerator(name = "factura_seq", sequenceName = "factura_seq", allocationSize = 1)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "factura_seq")
+    @Column(name = "cons_id")
+    @SequenceGenerator(name = "consulta_seq", sequenceName = "consulta_seq", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "consulta_seq")
     private Integer id;
-    @Column(name = "fac_fecha")
+
+    @Column(name = "cons_fecha")
     private LocalDate fecha;
-    @Column(name = "fac_numero")
-    private String numero;
-    @Column(name = "fac_ruc")
-    private String ruc;
+
+    @Column(name = "cons_motivo")
+    private String motivo;
+
+    @Column(name = "cons_diagnostico")
+    private String diagnostico;
+
+    @Column(name = "cons_estado")
+    private String estado;
 }

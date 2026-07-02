@@ -12,10 +12,10 @@ import jakarta.transaction.Transactional;
 @ApplicationScoped
 public class FacturaService {
 
-    @Inject 
+    @Inject
     FacturaRepositoryImpl facturaRepository;
 
-    @Inject     
+    @Inject
     ReporteService reporteService;
 
     @Inject
@@ -23,13 +23,10 @@ public class FacturaService {
 
     @MedirTiempo
     public void guardarFactura(Factura factura) {
-        //facturaRepository.persist(factura);
-        //Se puede usar el método persist() directamente
-        //  en la entidad Factura si se está utilizando PanacheRepository
 
-            String nombreHilo = Thread.currentThread().getName();
-            System.out.println("Hilo de factura Service: " + nombreHilo);
-            System.out.println("ID: " + Thread.currentThread().threadId());
+        String nombreHilo = Thread.currentThread().getName();
+        System.out.println("Hilo de factura Service: " + nombreHilo);
+        System.out.println("ID: " + Thread.currentThread().threadId());
 
         Reporte reporte = new Reporte();
         reporte.setNombre("Reporte de Factura");

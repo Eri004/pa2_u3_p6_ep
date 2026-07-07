@@ -24,6 +24,12 @@ public class FacturaServiceParalelo {
 
     @Inject
     MailService mailService;
+
+    @Inject
+    ReporteServiceTarea reporteServiceTarea;
+
+    @Inject
+    MailServiceTarea mailServiceTarea;
     
     @MedirTiempo
     public void guardarFactura(Factura factura) {
@@ -41,8 +47,12 @@ public class FacturaServiceParalelo {
         reporte.setEstado("Generado");
         reporte.setNombreArchivo("Duds");
 
-        ReporteServiceTarea reporteServiceTarea = new ReporteServiceTarea(reporte, reporteService);
+        this.reporteServiceTarea.setReporte(reporte);
+
+       // ReporteServiceTarea reporteServiceTarea = new ReporteServiceTarea(reporte, reporteService);
         Future<?> reporteFuture = executorService.submit(reporteServiceTarea);
+
+        
 
         Mail mail = new Mail();
         mail.setAsunto("Factura Generada");
@@ -50,7 +60,10 @@ public class FacturaServiceParalelo {
         mail.setDestinatario("miguel@test.com");
         mail.setEstado("Enviado");
 
-        MailServiceTarea mailServiceTarea = new MailServiceTarea(mail, mailService);
+        
+        //MailServiceTarea mailServiceTarea = new MailServiceTarea(mail, mailService);
+        this.mailServiceTarea.setMail(mail);
+        // Submit hace 
         Future<?> mailFuture = executorService.submit(mailServiceTarea);
 
         // Cerrar el proceso de ejecucion, ya no voy a enviar mas tareas

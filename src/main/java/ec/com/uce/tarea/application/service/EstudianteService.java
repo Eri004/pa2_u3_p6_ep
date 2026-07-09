@@ -15,17 +15,18 @@ public class EstudianteService {
     @Inject
     EstudianteRepository estudianteRepository;
 
-    @MedirTiempo(metodo = "crear")
+    @MedirTiempo
+    @CrearArchivo
     public void crear(Estudiante estudiante) {
         estudianteRepository.persist(estudiante);
     }
 
-    @MedirTiempo(metodo = "leer")
+    @MedirTiempo
     public Estudiante leer(Integer id) {
         return estudianteRepository.findById(id);
     }
 
-    @MedirTiempo(metodo = "actualizar")
+    @MedirTiempo
     public Estudiante actualizar(Integer id, Estudiante datos) {
         Estudiante estudiante = estudianteRepository.findById(id);
         if (estudiante != null) {
@@ -38,12 +39,12 @@ public class EstudianteService {
         return estudiante;
     }
 
-    @MedirTiempo(metodo = "eliminar")
+    @MedirTiempo
     public boolean eliminar(Integer id) {
         return estudianteRepository.deleteById(id);
     }
 
-    @MedirTiempo(metodo = "listar")
+    @MedirTiempo
     public List<Estudiante> listar() {
         return estudianteRepository.listAll();
     }

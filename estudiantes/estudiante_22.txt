@@ -1,0 +1,7 @@
+Estudiante creado
+ID: 22
+Nombre: Maria
+Apellido: Lopez
+Cedula: 0401732107
+Fecha de nacimiento: 2001-05-20
+Fecha de registro: 2026-07-08T19:17:03.263644593

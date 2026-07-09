@@ -1,0 +1,7 @@
+Estudiante creado
+ID: 21
+Nombre: Juan
+Apellido: Perez
+Cedula: 0401732106
+Fecha de nacimiento: 2000-01-15
+Fecha de registro: 2026-07-08T19:17:03.211852364

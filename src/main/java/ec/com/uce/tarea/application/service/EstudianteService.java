@@ -2,6 +2,7 @@ package ec.com.uce.tarea.application.service;
 
 import java.util.List;
 
+import ec.com.uce.application.service.MedirTiempo;
 import ec.com.uce.tarea.domain.model.Estudiante;
 import ec.com.uce.tarea.infrastructure.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -15,18 +16,18 @@ public class EstudianteService {
     @Inject
     EstudianteRepository estudianteRepository;
 
-    @MedirTiempo
+    @Auditar
     @CrearArchivo
     public void crear(Estudiante estudiante) {
         estudianteRepository.persist(estudiante);
     }
 
-    @MedirTiempo
+    @Auditar
     public Estudiante leer(Integer id) {
         return estudianteRepository.findById(id);
     }
 
-    @MedirTiempo
+    @Auditar
     public Estudiante actualizar(Integer id, Estudiante datos) {
         Estudiante estudiante = estudianteRepository.findById(id);
         if (estudiante != null) {
@@ -39,12 +40,12 @@ public class EstudianteService {
         return estudiante;
     }
 
-    @MedirTiempo
+    @Auditar
     public boolean eliminar(Integer id) {
         return estudianteRepository.deleteById(id);
     }
 
-    @MedirTiempo
+    @Auditar
     public List<Estudiante> listar() {
         return estudianteRepository.listAll();
     }

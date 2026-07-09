@@ -4,14 +4,14 @@ import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
-import ec.com.uce.tarea.application.service.MedirTiempo;
+import ec.com.uce.tarea.application.service.Auditar;
 import ec.com.uce.tarea.domain.model.Auditoria;
 import jakarta.annotation.Priority;
 import jakarta.interceptor.AroundInvoke;
 import jakarta.interceptor.Interceptor;
 import jakarta.interceptor.InvocationContext;
 
-@MedirTiempo
+@Auditar
 @Interceptor
 @Priority(Interceptor.Priority.APPLICATION)
 public class MedirTiempoInterceptor {

@@ -44,7 +44,7 @@ public class EstudianteService {
     public boolean eliminar(Integer id) {
         return estudianteRepository.deleteById(id);
     }
-
+    
     @Auditar
     public List<Estudiante> listar() {
         return estudianteRepository.listAll();

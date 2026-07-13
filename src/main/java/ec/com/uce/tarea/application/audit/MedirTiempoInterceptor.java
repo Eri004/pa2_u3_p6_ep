@@ -31,7 +31,7 @@ public class MedirTiempoInterceptor {
 
             Auditoria auditoria = new Auditoria();
             auditoria.setNombreMetodo(nombreMetodo);
-            auditoria.setArgumentos(obtenerArgumentos(context));
+           // auditoria.setArgumentos(obtenerArgumentos(context));
             auditoria.setFechaHoraEjecucion(LocalDateTime.now());
             auditoria.setTiempoEjecucionMs(tiempoEjecucion);
             auditoria.persist();

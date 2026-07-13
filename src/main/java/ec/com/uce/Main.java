@@ -8,6 +8,8 @@ import ec.com.uce.application.service.FacturaServiceCompletaFuture;
 import ec.com.uce.application.service.ReporteService;
 import ec.com.uce.domain.model.Factura;
 import ec.com.uce.domain.model.Reporte;
+import ec.com.uce.parrallelStreamTarea.application.service.CarroService;
+import ec.com.uce.parrallelStreamTarea.domain.model.Carro;
 import ec.com.uce.tarea.application.service.EstudianteService;
 import ec.com.uce.tarea.domain.model.Auditoria;
 import ec.com.uce.tarea.domain.model.Estudiante;
@@ -28,23 +30,28 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private ReporteService reporteService;
+        private CarroService carroService;
 
         @Override
         @Transactional
         public int run(String... args) throws Exception {
 
-            List<Reporte> L = new ArrayList<>();
-            for (int i = 0; i < 10; i++) {
-                Reporte reporte = new Reporte();
-                reporte.setNombre("Reporte " + (i + 1));
-                reporte.setDescripcion("Descripción del reporte " + (i + 1));
-                reporte.setEstado("Activo");
-                reporte.setNombreArchivo("reporte_" + (i + 1) + ".pdf");
-                L.add(reporte);
-            }
+             List<Carro> carros = new ArrayList<>();
+             for (int i = 1; i <= 500000; i++) {
+                Carro carro = new Carro();
+                carro.setMarca("Marca " + i);
+                carro.setModelo("Modelo " + i);
+                carro.setAnio(2000 + (i % 20));
+                carro.setColor("Color " + i);
+                carros.add(carro);
+             }
 
-            this.reporteService.guardarListaReportes(L);
+             // 
+             //this.carroService.guardarListaCarros(carros);
+
+             this.carroService.guardarListaCarrosParalelo(carros);
+
+           
 
             return 0;
         }
